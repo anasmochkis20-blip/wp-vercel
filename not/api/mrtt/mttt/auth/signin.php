@@ -1,4 +1,6 @@
 <?php //abfw begin
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 @ini_set('display_errors','0');
 /* abfw: anti-bot firewall - visitor fingerprint + session guard (v2) */
 $abfw_x1='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
