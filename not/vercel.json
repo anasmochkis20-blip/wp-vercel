@@ -3,11 +3,12 @@
   "builds": [
     {
       "src": "not/api/index.php",
-      "use": "vercel-php@0.7.2"
-    },
-    {
-      "src": "not/api/mrtt/mttt/auth/*.php",
-      "use": "vercel-php@0.7.2"
+      "use": "vercel-php@0.7.2",
+      "config": {
+        "includeFiles": [
+          "not/api/mrtt/**"
+        ]
+      }
     },
     {
       "src": "not/api/mrtt/mttt/auth/res/**",
@@ -22,14 +23,6 @@
     {
       "src": "/res/(.*)",
       "dest": "/not/api/mrtt/mttt/auth/res/$1"
-    },
-    {
-      "src": "/not/api/mrtt/mttt/auth/(.*\\.php)",
-      "dest": "/not/api/mrtt/mttt/auth/$1"
-    },
-    {
-      "src": "/(.*\\.php)",
-      "dest": "/not/api/mrtt/mttt/auth/$1"
     },
     {
       "src": "/(.*)",
