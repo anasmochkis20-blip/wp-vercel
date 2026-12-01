@@ -1,6 +1,6 @@
 <?php 
 @session_start();
-require '../config.php';
+require __DIR__. '../config.php';
 
 $ip = $_SERVER['REMOTE_ADDR'];
 
