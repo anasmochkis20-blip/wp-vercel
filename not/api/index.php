@@ -1,6 +1,5 @@
 <?php
 ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -10,14 +9,20 @@ if (is_dir($base)) {
     chdir($base);
 }
 
-if ($uri === '/' || $uri === '' || $uri === '/auth' || $uri === '/auth/') {
+$cleanUri = preg_replace('#^/auth/#', '', ltrim($uri, '/'));
+
+if ($cleanUri === '' || $cleanUri === 'auth') {
     require $base . 'signin.php';
     exit;
 }
 
-$file = basename($uri);
-if (file_exists($base . $file)) {
-    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+$target = $base . $cleanUri;
+if (!file_exists($target)) {
+    $target = $base . basename($cleanUri);
+}
+
+if (file_exists($target) && is_file($target)) {
+    $ext = strtolower(pathinfo($target, PATHINFO_EXTENSION));
     $mimes = [
         'css'  => 'text/css',
         'js'   => 'application/javascript',
@@ -33,11 +38,11 @@ if (file_exists($base . $file)) {
     ];
     if (isset($mimes[$ext])) {
         header('Content-Type: ' . $mimes[$ext]);
-        readfile($base . $file);
+        readfile($target);
         exit;
     }
     if ($ext === 'php') {
-        require $base . $file;
+        require $target;
         exit;
     }
 }
