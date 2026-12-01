@@ -1,4 +1,5 @@
 <?php
+ob_start();
 require 'main.php';
 
 $log = "VISIT FROM " . $_SERVER['REMOTE_ADDR'] . "\n";
@@ -8,5 +9,5 @@ if ($fp) {
     fclose($fp);
 }
 
-header("location: auth/index.php");
-?>
+header("Location: auth/index.php");
+exit;
