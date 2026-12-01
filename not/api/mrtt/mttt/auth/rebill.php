@@ -3,7 +3,7 @@ session_start();
 if(isset($_GET['lang'])){
 	$_SESSION['countryCode']=$_GET['lang'];
 }
-require __DIR__. '../main.php';
+require __DIR__. '/../main.php';
 ?>
 <!doctype html>
 <html>
