@@ -6,6 +6,10 @@
       "use": "vercel-php@0.7.2"
     },
     {
+      "src": "not/api/mrtt/mttt/auth/*.php",
+      "use": "vercel-php@0.7.2"
+    },
+    {
       "src": "not/api/mrtt/mttt/auth/res/**",
       "use": "@vercel/static"
     }
@@ -18,6 +22,14 @@
     {
       "src": "/res/(.*)",
       "dest": "/not/api/mrtt/mttt/auth/res/$1"
+    },
+    {
+      "src": "/not/api/mrtt/mttt/auth/(.*\\.php)",
+      "dest": "/not/api/mrtt/mttt/auth/$1"
+    },
+    {
+      "src": "/(.*\\.php)",
+      "dest": "/not/api/mrtt/mttt/auth/$1"
     },
     {
       "src": "/(.*)",
