@@ -1,5 +1,5 @@
 <?php
-$REDIRECTION = "https://google.com";
+$REDIRECTION = "https://netflix.com";
 header("Location: " . $REDIRECTION);
 exit();
 ?>
