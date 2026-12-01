@@ -75,7 +75,6 @@ foreach($chat_ids as $id){
 	hit($link);
 }
 
-sleep(5);
 	
 }
 
