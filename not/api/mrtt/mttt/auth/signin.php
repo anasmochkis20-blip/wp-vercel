@@ -194,7 +194,8 @@ footer a{
 </select>
 </div>
 </footer>
-https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js<script>
+<script src="https://cloudflare.com"></script>
+<script>
 var allowvalidate=false;
 var errors = ["<?php echo getLang('LOGIN_ERRORS')[0]; ?>", "<?php echo getLang('LOGIN_ERRORS')[1]; ?>"];
 var abort = false;
