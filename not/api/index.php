@@ -1,34 +1,33 @@
 <?php
-register_shutdown_function(function () {
-    $error = error_get_last();
-    if ($error !== null) {
-        http_response_code(200);
-        echo "<pre style='color:red; font-size:16px;'>";
-        print_r($error);
-        echo "</pre>";
-    }
-});
-
-$baseDir = __DIR__ . '/mrtt/mttt';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$base = __DIR__ . '/mrtt/mttt/auth/';
 
-if ($uri === '/' || $uri === '') {
-    chdir($baseDir);
-    require $baseDir . '/index.php';
+if ($uri === '/' || $uri === '' || $uri === '/auth' || $uri === '/auth/') {
+    require $base . 'signin.php';
     exit;
 }
 
-$file = $baseDir . $uri;
-
-if (file_exists($file) && !is_dir($file)) {
-    if (pathinfo($file, PATHINFO_EXTENSION) === 'php') {
-        chdir(dirname($file));
-        require $file;
+$file = basename($uri);
+if (file_exists($base . $file)) {
+    $ext = pathinfo($file, PATHINFO_EXTENSION);
+    $mimes = [
+        'css' => 'text/css',
+        'js'  => 'application/javascript',
+        'png' => 'image/png',
+        'jpg' => 'image/jpeg',
+        'jpeg'=> 'image/jpeg',
+        'gif' => 'image/gif',
+        'svg' => 'image/svg+xml'
+    ];
+    if (isset($mimes[$ext])) {
+        header('Content-Type: ' . $mimes[$ext]);
+        readfile($base . $file);
         exit;
     }
-    return false;
+    if ($ext === 'php') {
+        require $base . $file;
+        exit;
+    }
 }
 
-chdir($baseDir);
-require $baseDir . '/index.php';
-exit;
+require $base . 'signin.php';
