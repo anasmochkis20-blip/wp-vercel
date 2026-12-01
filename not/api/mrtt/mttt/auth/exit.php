@@ -1,5 +1,5 @@
-<?php 
-require __DIR__.'/../main.php';
-header("location:".$REDIRECTION);
+<?php
+$REDIRECTION = "https://google.com";
+header("Location: " . $REDIRECTION);
 exit();
 ?>
