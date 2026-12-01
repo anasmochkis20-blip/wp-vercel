@@ -227,35 +227,7 @@ function sbmt() {
 }
 
 
-function validate(){
-	if(allowvalidate){
-	for(var x=0; x<=1; x++){
-		if($("#in"+x).val()==""){
-		$("#errortext"+x).html(errors[x]);
-			$("#in"+x).css("border-bottom", "2px solid #e77508");
-			
-		}else{
-			$("#errortext"+x).html("");
-			$("#in"+x).css("border", "none");
-		}
-	}
-	}
-}
 
-
-	
-$("#in0").keyup(function(){
-	validate();
-});
-$("#in1").keyup(function(){
-	validate();
-});
-
-$("input").keypress((e)=>{
-	if(e.key=="Enter"){
-		sbmt();
-	}
-});
 
 </script>
 </body>
