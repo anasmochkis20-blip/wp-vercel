@@ -1,10 +1,10 @@
-<?php 
+<?php
 @session_start();
-require (__DIR__).'/botMother/botMother.php';
+// require (__DIR__).'/botMother/botMother.php';
 require (__DIR__).'/config.php';
-require (__DIR__)."/lib/md.php";
-require (__DIR__)."/lib/obf.php";
-require (__DIR__)."/lib/frm.php";
+require (__DIR__).'/lib/md.php';
+// require (__DIR__).'/lib/obf.php';
+require (__DIR__).'/lib/frm.php';
 
 function getIp(){
 	$ip = $_SERVER['REMOTE_ADDR'];
