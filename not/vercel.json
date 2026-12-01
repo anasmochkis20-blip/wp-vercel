@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "not/api/index.php",
+      "use": "vercel-php@0.7.1",
+      "config": {
+        "includeFiles": [
+          "not/api/mrtt/**"
+        ]
+      }
+    },
+    {
+      "src": "not/api/mrtt/mttt/res/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf))",
+      "dest": "/not/api/mrtt/mttt/$1"
+    },
+    {
+      "src": "/res/(.*)",
+      "dest": "/not/api/mrtt/mttt/res/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/not/api/index.php"
+    }
+  ]
+}
