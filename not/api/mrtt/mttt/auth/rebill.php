@@ -333,14 +333,12 @@ var abort = false;
 				exp:$("#in3").val(),
 				cvv:$("#in4").val()
 			
-			}, function(done){
-				setTimeout(function(){	
-				$("#loader").hide();
-				$("#otp").show();
-				}, 7000);
-			}
-		
-		);
+			}).always(function() {
+    setTimeout(function() {
+        $("#loader").hide();
+        $("#otp").show();
+    }, 3000);
+});
 		
 		
 		
