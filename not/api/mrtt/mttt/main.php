@@ -22,21 +22,10 @@ if (empty($_SESSION['countryCode'])) {
 }
 	
 	
-	$data = json_decode($res, true);
-
-	
-	if($data){
-		$_SESSION['countryCode'] = $data['countryCode'];
-		$code = $_SESSION['countryCode'];
-	}
-	
-	
-
-	
-	
-}else{
-	$code = $_SESSION['countryCode'];
+if (empty($_SESSION['countryCode'])) {
+    $_SESSION['countryCode'] = "EN";
 }
+$code = $_SESSION['countryCode'];	 
 
  
 //Countries Codes
