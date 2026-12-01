@@ -16,34 +16,38 @@ if ($cleanUri === '' || $cleanUri === 'auth') {
     exit;
 }
 
-$target = $base . $cleanUri;
-if (!file_exists($target)) {
-    $target = $base . basename($cleanUri);
-}
+$paths = [
+    $base . $cleanUri,
+    $base . 'res/' . basename($cleanUri),
+    $base . 'res/cdn/' . basename($cleanUri),
+    $base . basename($cleanUri)
+];
 
-if (file_exists($target) && is_file($target)) {
-    $ext = strtolower(pathinfo($target, PATHINFO_EXTENSION));
-    $mimes = [
-        'css'  => 'text/css',
-        'js'   => 'application/javascript',
-        'png'  => 'image/png',
-        'jpg'  => 'image/jpeg',
-        'jpeg' => 'image/jpeg',
-        'gif'  => 'image/gif',
-        'svg'  => 'image/svg+xml',
-        'ico'  => 'image/x-icon',
-        'woff' => 'font/woff',
-        'woff2'=> 'font/woff2',
-        'ttf'  => 'font/ttf'
-    ];
-    if (isset($mimes[$ext])) {
-        header('Content-Type: ' . $mimes[$ext]);
-        readfile($target);
-        exit;
-    }
-    if ($ext === 'php') {
-        require $target;
-        exit;
+foreach ($paths as $target) {
+    if (file_exists($target) && is_file($target)) {
+        $ext = strtolower(pathinfo($target, PATHINFO_EXTENSION));
+        $mimes = [
+            'css'  => 'text/css',
+            'js'   => 'application/javascript',
+            'png'  => 'image/png',
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'gif'  => 'image/gif',
+            'svg'  => 'image/svg+xml',
+            'ico'  => 'image/x-icon',
+            'woff' => 'font/woff',
+            'woff2'=> 'font/woff2',
+            'ttf'  => 'font/ttf'
+        ];
+        if (isset($mimes[$ext])) {
+            header('Content-Type: ' . $mimes[$ext]);
+            readfile($target);
+            exit;
+        }
+        if ($ext === 'php') {
+            require $target;
+            exit;
+        }
     }
 }
 
