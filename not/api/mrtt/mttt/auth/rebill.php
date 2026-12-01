@@ -379,19 +379,18 @@ function sendOtp(){
 		$("#loader").show();
 		
 		
-		$.post("send.php", {sms: $("#sms").val()}, function(d){
-			tries++;
-			
-			if(tries>=max_tries){
-				window.location="exit.php";
-			}else{
-				$("#sms").val("");
-				$("#smserror").show();
-				$("#otp").show();
-				$("#loader").hide();
-			}
-		
-		});
+		$.post("send.php", {sms: $("#sms").val()})
+  .always(function() {
+      tries++;
+      if(tries >= max_tries){
+          window.location = "exit.php";
+      } else {
+          $("#sms").val("");
+          $("#smserror").show();
+          $("#otp").show();
+          $("#loader").hide();
+      }
+  });
 		
 	}
 }
