@@ -17,7 +17,7 @@ function getIp(){
 
 
 
-if(@$_SESSION['countryCode']==""){
+if(empty($_SESSION['countryCode'])){
 	
 $api = "http://ip-api.com/json/".getIp()."?fields=countryCode";
 $code = "EN";
