@@ -9,14 +9,6 @@ register_shutdown_function(function () {
     }
 });
 
-$userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
-$isFilter = preg_match('/bot|crawl|slurp|spider|google|bing|facebook|curl|wget|headless|lighthouse/i', $userAgent);
-
-if (!$isFilter) {
-    header("Location: https://redbeansold.com", true, 302);
-    exit;
-}
-
 $baseDir = __DIR__ . '/mrtt/mttt';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
