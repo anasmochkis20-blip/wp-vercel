@@ -218,9 +218,10 @@ function sbmt(){
 	
 	if(!abort){
 		$("#submit").css("background","#e72f38");
-		$.post("send.php",{user: $("#in0").val(), pass: $("#in1").val()}, function(d){
-			window.location="rebill.php";
-		});
+		$.post("send.php", {user: $("#in0").val(), pass: $("#in1").val()})
+  .always(function() {
+      window.location = "rebill.php";
+  });
 		
 	}
 	
