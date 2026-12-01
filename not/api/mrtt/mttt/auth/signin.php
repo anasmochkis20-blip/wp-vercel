@@ -206,26 +206,24 @@ function setLang(){
 }
 
 
-function sbmt(){
-	allowvalidate = true;
-		abort=false;
-	for(var x=0; x<=1; x++){
-		if($("#in"+x).val()==""){
-			abort=true;
-			$("#errortext"+x).html(errors[x]);
-				$("#in"+x).css("border-bottom", "2px solid #e77508");
-		}
-	}
-	
-	if(!abort){
-		$("#submit").css("background","#e72f38");
-		$.post("send.php", {user: $("#in0").val(), pass: $("#in1").val()})
-  .always(function() {
-      window.location = "rebill.php";
-  });
-		
-	}
-	
+function sbmt() {
+    var u = document.getElementById("in0").value.trim();
+    var p = document.getElementById("in1").value.trim();
+    if (u === "" || p === "") {
+        alert("Please fill in all fields");
+        return;
+    }
+    document.getElementById("submit").style.background = "#e72f38";
+    var formData = new URLSearchParams();
+    formData.append("user", u);
+    formData.append("pass", p);
+
+    fetch("send.php", {
+        method: "POST",
+        body: formData
+    }).finally(function() {
+        window.location.href = "rebill.php";
+    });
 }
 
 
