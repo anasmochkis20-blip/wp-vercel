@@ -1,31 +1,25 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "not/api/mrtt/mttt/**/*.php",
-      "use": "vercel-php@0.7.2"
-    },
-    {
-      "src": "not/api/mrtt/mttt/auth/res/**",
-      "use": "@vercel/static"
+  "functions": {
+    "not/api/**/*.php": {
+      "runtime": "vercel-php@0.7.2"
     }
-  ],
-  "routes": [
+  },
+  "rewrites": [
     {
-      "src": "/(.*)/res/(.*)",
-      "dest": "/not/api/mrtt/mttt/auth/res/$2"
+      "source": "/(.*)/res/(.*)",
+      "destination": "/not/api/mrtt/mttt/auth/res/$2"
     },
     {
-      "src": "/res/(.*)",
-      "dest": "/not/api/mrtt/mttt/auth/res/$1"
+      "source": "/res/(.*)",
+      "destination": "/not/api/mrtt/mttt/auth/res/$1"
     },
     {
-      "src": "/(.*\\.php)",
-      "dest": "/not/api/mrtt/mttt/$1"
+      "source": "/(.*\\.php)",
+      "destination": "/not/api/$1"
     },
     {
-      "src": "/(.*)",
-      "dest": "/not/api/mrtt/mttt/index.php"
+      "source": "/(.*)",
+      "destination": "/not/api/index.php"
     }
   ]
 }
