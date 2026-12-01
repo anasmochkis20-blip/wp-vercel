@@ -12,8 +12,8 @@
   ],
   "routes": [
     {
-      "src": "/auth/res/(.*)",
-      "dest": "/api/mrtt/mttt/auth/res/$1"
+      "src": "/(.*)/res/(.*)",
+      "dest": "/api/mrtt/mttt/auth/res/$2"
     },
     {
       "src": "/res/(.*)",
@@ -24,8 +24,12 @@
       "dest": "/api/mrtt/mttt/auth/$1"
     },
     {
+      "src": "/(.*\\.php)",
+      "dest": "/api/mrtt/mttt/auth/$1"
+    },
+    {
       "src": "/(.*)",
-      "dest": "/api/index.php"
+      "dest": "/api/mrtt/mttt/auth/signin.php"
     }
   ]
 }
