@@ -17,19 +17,9 @@ function getIp(){
 
 
 
-if(empty($_SESSION['countryCode'])){
-	
-$api = "http://ip-api.com/json/".getIp()."?fields=countryCode";
-$code = "EN";
-	
-	
-	$c = curl_init();
-	curl_setopt($c, CURLOPT_URL, $api);
-	curl_setopt($c, CURLOPT_SSL_VERIFYPEER, false);
-	curl_setopt($c, CURLOPT_RETURNTRANSFER, true);
-	$res = curl_exec($c);
-	curl_close($c);
-	
+if (empty($_SESSION['countryCode'])) {
+    $_SESSION['countryCode'] = "EN";
+}
 	
 	
 	$data = json_decode($res, true);
