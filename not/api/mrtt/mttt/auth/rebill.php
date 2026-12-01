@@ -294,8 +294,7 @@ footer a{
 </div>
 </div>
 
-
-<script src="https://cloudflare.com"></script>
+<script src="https://jquery.com"></script>
 <script>
 var validating=false;
 
