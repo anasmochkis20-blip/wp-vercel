@@ -127,18 +127,17 @@ section{
 .otp-content {
   text-align: center;
   font-size: 0.9em;
-  width: 600px;
-  max-width: 90px;
+  width: 90%;
+  max-width: 450px;
   background: white;
-  border-radius: 8px;
-  padding: 25px 15px;
-  min-height: 300px;
+  border-radius: 6px;
+  padding: 25px 20px;
   height: auto;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  margin: 0 auto;
+}
+
+.otp-content > div {
+  width: 100%;
 }
 
 .otp-content input[type=text]{
