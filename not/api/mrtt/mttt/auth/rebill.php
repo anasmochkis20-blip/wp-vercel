@@ -124,18 +124,21 @@ section{
 	justify-content:center;
 }
 
-.otp-content{
-	text-align:center;
-	font-size:0.9em;
-	width:600px;
-	max-width:90%;
-	background:white;
-	border-radius:4px;
-	padding:20px 20px;
-	height:400px;
-	display:flex;
-	algin-items:center;
-	justify-content:center;
+.otp-content {
+  text-align: center;
+  font-size: 0.9em;
+  width: 600px;
+  max-width: 90px;
+  background: white;
+  border-radius: 8px;
+  padding: 25px 15px;
+  min-height: 300px;
+  height: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .otp-content input[type=text]{
