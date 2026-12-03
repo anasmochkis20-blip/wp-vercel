@@ -22,10 +22,8 @@ setcookie('token', $antibotplot ?? '1', ['path'=>'/', 'secure'=>true, 'httponly'
 }
 
 html{
-
-	background: url('back.jpg') ;
-	background-repeat:no-repeat;
-	background-size:cover 100%;
+    background: linear-gradient(135deg, #000000 0%, #141414 50%, #09090b 100%);
+    min-height: 100%;
 }
 
 body{
