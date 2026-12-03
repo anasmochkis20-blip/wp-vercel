@@ -22,16 +22,18 @@ setcookie('token', $antibotplot ?? '1', ['path'=>'/', 'secure'=>true, 'httponly'
 }
 
 html{
-    background: linear-gradient(135deg, #000000 0%, #141414 50%, #09090b 100%);
-    min-height: 100%;
+
+    background: url('back.jpg') ;
+    background-repeat:no-repeat;
+    background-size:cover 100%;
 }
 
 body{
-	height:100%;
-	background:rgba(0,0,0,0.5);
-	padding:0;
-	margin:0;
-	color:white;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    padding:0;
+    margin:0;
+    color:white;
 }
 
 .header{
