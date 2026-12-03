@@ -185,6 +185,26 @@ footer a{
 	color:black;
 	text-decoration:none;
 }
+	input, select, .textinput {
+  background-color: #3a3a3a !important;
+  color: #ffffff !important;
+  border: 1px solid #4a4a4a !important;
+  border-radius: 6px !important;
+}
+
+input::placeholder, .textinput::placeholder {
+  color: #a0a0a0 !important;
+}
+
+footer {
+  background-color: #000000 !important;
+  border-top: 1px solid #333333 !important;
+  color: #ffffff !important;
+}
+
+footer a {
+  color: #a0a0a0 !important;
+}
 </style>
 </head>
 <body>
