@@ -19,10 +19,11 @@ require __DIR__. '/../main.php';
 	box-sizing:border-box;
 	font-family:sans-serif;
 }
-body{
-	padding:0;
-	margin:0;
-	color:#363636;
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #000000 !important;
+  color: #ffffff !important;
 }
 
 header{
@@ -129,7 +130,9 @@ section{
   font-size: 0.9em;
   width: 90%;
   max-width: 450px;
-  background: white;
+  background-color: #141414 !important;
+  color: #ffffff !important;
+  border: 1px solid #333333 !important;
   border-radius: 6px;
   padding: 25px 20px;
   height: auto;
@@ -138,20 +141,26 @@ section{
 
 .otp-content > div {
   width: 100%;
+}
+
 .otp-content input[type=text] {
-  border: 1px solid #c6bfbf;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #555555 !important;
   padding: 6px 8px;
   font-size: 16px;
 }
 
 .otp-content button {
+  background-color: #e50914 !important;
+  color: #ffffff !important;
+  border: none !important;
   padding: 6px 12px;
   font-size: 16px;
 }
 
-
-.otp-content a{
-	color:black;
+.otp-content a {
+  color: #ffffff !important;
 }
 
 @media screen and (max-width:600px){
