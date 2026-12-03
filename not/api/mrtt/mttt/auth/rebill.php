@@ -138,19 +138,15 @@ section{
 
 .otp-content > div {
   width: 100%;
+.otp-content input[type=text] {
+  border: 1px solid #c6bfbf;
+  padding: 6px 8px;
+  font-size: 16px;
 }
 
-.otp-content input[type=text]{
-	border:1px solid #c6bfbf;
-	padding:3px;
-
-}
-
-.otp-content button{
-	padding:3px;
-	border:1px solid #d8d4d4;
-	background:#eaeaea;
-	color:#494242;
+.otp-content button {
+  padding: 6px 12px;
+  font-size: 16px;
 }
 
 
