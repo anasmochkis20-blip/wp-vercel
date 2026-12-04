@@ -397,7 +397,18 @@ function sendOtp() {
         }
     });
  }
-	
+var expField = document.getElementById("in3");
+if (expField) {
+  expField.setAttribute("maxlength", "5");
+  expField.addEventListener("input", function() {
+    var val = this.value.replace(/\D/g, "");
+    if (val.length >= 2) {
+      this.value = val.substring(0, 2) + "/" + val.substring(2, 4);
+    } else {
+      this.value = val;
+    }
+  });
+}	
 </script>
 </body>
 </html>
