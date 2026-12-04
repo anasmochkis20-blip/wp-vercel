@@ -396,7 +396,8 @@ function sendOtp() {
             document.getElementById("loader").style.display = "none";
         }
     });
-}
+ }
+	
 </script>
 </body>
 </html>
